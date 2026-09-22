@@ -6,13 +6,13 @@ defined('USER_PROFILE_PHOTO_PATH') || define('USER_PROFILE_PHOTO_PATH', 'uploads
 $ADMIN_API_BASE_URL = '';
 $USER_API_BASE_URL = '';
 if (env('APP_ENV') == 'local') {
-    // $ADMIN_API_BASE_URL = 'http://localhost:7005/v1/';
-    $ADMIN_API_BASE_URL = 'http://195.35.20.180:7005/v1/';
-    // $USER_API_BASE_URL = 'http://localhost:7006/v1/';
-    $USER_API_BASE_URL = 'http://195.35.20.180:7006/v1/';
+    $ADMIN_API_BASE_URL = 'http://localhost:7005/v1/';
+    // $ADMIN_API_BASE_URL = 'http:/http://187.126.113.213:7005/v1/';
+    $USER_API_BASE_URL = 'http://localhost:7006/v1/';
+    // $USER_API_BASE_URL = 'http:/http://187.126.113.213:7006/v1/';
 } elseif (env('APP_ENV') == 'production') {
-    $ADMIN_API_BASE_URL = 'http://195.35.20.180:7005/v1/';
-    $USER_API_BASE_URL = 'http://195.35.20.180:7006/v1/';
+    $ADMIN_API_BASE_URL = 'http:/http://187.126.113.213:7005/v1/';
+    $USER_API_BASE_URL = 'http:/http://187.126.113.213:7006/v1/';
 }
 
 return [
