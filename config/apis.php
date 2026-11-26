@@ -6,10 +6,10 @@ defined('USER_PROFILE_PHOTO_PATH') || define('USER_PROFILE_PHOTO_PATH', 'uploads
 $ADMIN_API_BASE_URL = '';
 $USER_API_BASE_URL = '';
 if (env('APP_ENV') == 'local') {
-    $ADMIN_API_BASE_URL = 'http://localhost:7005/v1/';
-    // $ADMIN_API_BASE_URL = 'https://admin-api.indy-baba.com/v1/';
-    $USER_API_BASE_URL = 'http://localhost:7006/v1/';
-    // $USER_API_BASE_URL = 'https://api.indy-baba.com/v1/';
+    // $ADMIN_API_BASE_URL = 'http://localhost:7005/v1/';
+    $ADMIN_API_BASE_URL = 'https://admin-api.indy-baba.com/v1/';
+    // $USER_API_BASE_URL = 'http://localhost:7006/v1/';
+    $USER_API_BASE_URL = 'https://api.indy-baba.com/v1/';
 } elseif (env('APP_ENV') == 'production') {
     $ADMIN_API_BASE_URL = 'https://admin-api.indy-baba.com/v1/';
     $USER_API_BASE_URL = 'https://api.indy-baba.com/v1/';
@@ -82,6 +82,13 @@ return [
             'detail' => $ADMIN_API_BASE_URL . 'get-order-details',
             'update' => $ADMIN_API_BASE_URL . 'update-order-status',
             'updateShipping' => $ADMIN_API_BASE_URL . 'update-order-shipping',
+        ],
+        'meta'          => [
+            'country'      => $USER_API_BASE_URL . 'meta/country',
+            'state'        => $USER_API_BASE_URL . 'meta/state',
+            'city'         => $USER_API_BASE_URL . 'meta/city',
+            'orderStatus'  => $USER_API_BASE_URL . 'meta/order-status',
+            'returnReason' => $USER_API_BASE_URL . 'meta/return-reason',
         ],
     ],
 

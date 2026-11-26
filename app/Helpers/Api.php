@@ -150,6 +150,7 @@ function handleApiResponse(\Illuminate\Http\Client\Response $response)
             'status' => true,
             'data'    => $response->json('data'),
             'message' => $response->json('message') ?: 'Success',
+            ...($response->json('totalRecords') || $response->json('totalRecords') === 0 ? ['totalRecords' => $response->json('totalRecords') ?? $response->json('total')] : []),
             'statusCode'  => $statusCode,
         ],
         400 => [

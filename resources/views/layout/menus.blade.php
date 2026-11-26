@@ -7,13 +7,13 @@
             'page' => 'dashboard',
             'dropdown' => false,
         ],
-        // [
-        //     'name' => 'Users',
-        //     'icon' => 'fa fa-users',
-        //     'link' => url('user'),
-        //     'page' => 'user',
-        //     'dropdown' => false,
-        // ],
+        [
+            'name' => 'Users',
+            'icon' => 'fa fa-users',
+            'link' => url('user'),
+            'page' => 'user',
+            'dropdown' => false,
+        ],
         [
             'name' => 'Banners',
             'icon' => 'fa fa-info',
@@ -70,13 +70,13 @@
             'page' => '',
             'dropdown' => [['name' => 'All Products', 'link' => url('product'), 'page' => 'product'], ['name' => 'Add Product', 'link' => url('product/create'), 'page' => 'product/create']],
         ],
-        // [
-        //     'name' => 'Orders',
-        //     'icon' => 'fa fa-file',
-        //     'link' => url('orders'),
-        //     'page' => 'orders',
-        //     'dropdown' => false,
-        // ],
+        [
+            'name' => 'Orders',
+            'icon' => 'fa fa-file',
+            'link' => url('orders'),
+            'page' => 'orders',
+            'dropdown' => false,
+        ],
     ];
 @endphp
 @include('layout/sidebar', $menus)

@@ -13,9 +13,9 @@
                     <h3 class="page-title">{{ $title }}</h3>
                     <div>
                         <span class="badge badge-primary">{{ ucfirst($order['orderStatus']['name']) }}</span><br />
-                        <a href="{{ route('order.print', $order['id']) }}" target="_blank" class="">
+                        {{-- <a href="{{ route('order.print', $order['id']) }}" target="_blank" class="">
                             Print Invoice
-                        </a>
+                        </a> --}}
                     </div>
                 </div>
                 <div class="d-inline-block align-items-center">
@@ -69,12 +69,12 @@
                                                                 <img src="{{ $item['masterImage'] ?? 'https://via.placeholder.com/60' }}" class="mr-3 rounded" width="60" alt="{{ $item['name'] }}">
                                                                 <div class="media-body">
                                                                     <h6 class="mt-0">{{ $item['name'] }}</h6>
-                                                                    @if ($item['size'])
+                                                                    {{-- @if ($item['size'])
                                                                         <small class="text-muted">{{ $item['size'] }}</small>
                                                                     @endif
                                                                     @if ($item['color'])
                                                                         <small class="text-muted">({{ $item['color'] }})</small>
-                                                                    @endif
+                                                                    @endif --}}
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -112,7 +112,7 @@
                                                 </li>
                                                 <li class="list-group-item d-flex justify-content-between font-weight-bold">
                                                     <span>Total</span>
-                                                    <span class="text-success">{{ number_format($order['orderAmount'], 2) }}</span>
+                                                    <span class="text-success">{{ number_format($order['totalAmount'], 2) }}</span>
                                                 </li>
                                             </ul>
                                         </div>

@@ -22,8 +22,8 @@ class OrderController extends Controller
         $data['title'] = "Order #$id";
         $data['id'] = $id;
         $data['order'] = Operation::GetWithTokenData(Config::get("apis.endpoints.order.detail") . '/' . $id);
-        $data['orderStatus'] = UserOperation::GetData(Config::get("apis.frontend.endpoints.meta.orderStatus"));
-        $data['returnReason'] = UserOperation::GetData(Config::get("apis.frontend.endpoints.meta.returnReason"));
+        $data['orderStatus'] = UserOperation::GetData(Config::get("apis.endpoints.meta.orderStatus"));
+        $data['returnReason'] = UserOperation::GetData(Config::get("apis.endpoints.meta.returnReason"));
         return custom_view('order.orderDetail', $data);
     }
 
@@ -62,7 +62,17 @@ class OrderController extends Controller
 
     public function fetchOrders($page)
     {
-        $result = Operation::GetWithTokenData(Config::get("apis.admin.endpoints.order.get") . '/' . $page . '?search=' . request()->input('search'));
-        return response()->json(["data" => $result]);
+        // echo Config::get("apis.endpoints.order.get") . '/' . $page . '?search=' . request()->input('search') . '&paymentStatus=' . request()->input('paymentStatus');
+        $response = Api::GetApiWithToken(Config::get("apis.endpoints.order.get") . '/' . $page . '?search=' . request()->input('search') . '&paymentStatus=' . request()->input('paymentStatus'));
+
+        // echo "<pre>";
+        // print_r($response);
+        // echo "</pre>";
+        // exit;
+        if ($response && is_array($response)) {
+            return response()->json(["data" => $response['data'], "totalRecords" => $response['totalRecords']]);
+        } else {
+            return response()->json(["data" => [], "totalRecords" => 0]);
+        }
     }
 }

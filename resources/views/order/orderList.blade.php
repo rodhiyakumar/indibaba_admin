@@ -28,13 +28,30 @@
                                 <h4 class="">List</h4>
                             </div>
                             <div class="box-body">
+                                <ul class="nav nav-tabs mb-3" id="paymentStatusTabs" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="all-tab" data-toggle="tab" href="#" role="tab" onclick="filterByPaymentStatus('all')">All</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="paid-tab" data-toggle="tab" href="#" role="tab" onclick="filterByPaymentStatus('Paid')">Paid</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="pending-tab" data-toggle="tab" href="#" role="tab" onclick="filterByPaymentStatus('Pending')">Pending/UnPaid</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="failed-tab" data-toggle="tab" href="#" role="tab" onclick="filterByPaymentStatus('Failed')">Failed</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="cancelled-tab" data-toggle="tab" href="#" role="tab" onclick="filterByPaymentStatus('Timeout')">Timeout</a>
+                                    </li>
+                                </ul>
                                 <div class="table-responsive">
                                     <table class="table table-bordered table-striped mb-0" id="dataTable">
 
                                         <thead>
                                             <tr>
                                                 <th scope="col">Action</th>
-                                                <th scope="col">Id</th>
+                                                <th scope="col">Order Id</th>
                                                 <th scope="col">Name</th>
                                                 <th scope="col">Order Status</th>
                                                 <th scope="col">Is Paid</th>
@@ -61,9 +78,27 @@
 @section('scripts')
     <script>
         const orderDetailUrl = "{{ route('order.detail', ['id' => ':id']) }}";
+        let currentPaymentStatus = 'all';
         $(document).ready(function() {
             getAllOrders();
         })
+
+        function filterByPaymentStatus(status) {
+            currentPaymentStatus = status;
+            $('.nav-link').removeClass('active');
+            if (status === 'all') {
+                $('#all-tab').addClass('active');
+            } else if (status === 'Paid') {
+                $('#paid-tab').addClass('active');
+            } else if (status === 'Pending') {
+                $('#pending-tab').addClass('active');
+            } else if (status === 'Failed') {
+                $('#failed-tab').addClass('active');
+            } else if (status === 'Timeout') {
+                $('#timeout-tab').addClass('active');
+            }
+            getAllOrders();
+        }
 
         // Delete Category
         function deleteProduct(id) {
@@ -122,8 +157,12 @@
                     let page = data.start;
                     // console.log(data)
                     page = Math.ceil((page - 1) / 10) + 1;
+                    let url = `{{ route('admin.order.fetch', ['page' => 'PAGE']) }}`.replace('PAGE', page) + '?search=' + data.search.value;
+                    if (currentPaymentStatus !== 'all') {
+                        url += '&paymentStatus=' + currentPaymentStatus;
+                    }
                     $.ajax({
-                        url: `{{ route('admin.order.fetch', ['page' => 'PAGE']) }}`.replace('PAGE', page) + '?search=' + data.search.value,
+                        url: url,
                         // dataType: 'text',
                         type: 'get',
                         // data: {
@@ -131,6 +170,12 @@
                         //     PageSize: data.length
                         // },
                         success: function(data, textStatus, jQxhr) {
+                            // callback({
+                            //     // draw: data.draw,
+                            //     data: [],
+                            //     recordsTotal: 0,
+                            //     recordsFiltered: 0
+                            // });
                             callback({
                                 // draw: data.draw,
                                 data: data.data,
@@ -169,11 +214,11 @@
                         }
                     },
                     {
-                        mData: 'orderAmount'
+                        mData: 'totalAmount'
                     },
-                    {
-                        mData: 'couponName'
-                    },
+                    // {
+                    //     mData: 'couponName'
+                    // },
                     {
                         mData: null,
                         "sWidth": "200px",
